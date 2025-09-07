@@ -1,0 +1,7 @@
+1: Difference between Node.js and a traditional server-side language like php pr java? Node.js is assynchronous and a continous process that check for pending task and execute theur call back. While php/java are multhithreaded where each client request is handle by a dedicated thread.
+Non-blocking I/O : Means it doesnt wait, iNSTEAD, It offload that task and immediately move to the next. and that event loop (continous execution of request ).
+why this design is well suited for I/O heavy application like real time chat or streaming service is that: In chat or streaming services, thaousands of requests need quick responses. With non-blocking I/O. node.js can handle many users request efficiently without creating new threads for each.
+In Global / Module scope: -Variables are declared with const. -Node.js are not automatically global to another. -To make functionality from one file available in another: we use -module.export -require()
+Module.export is to expose functions from one file . While require() is to import them in another file.
+When to choose to use the synchronous version is when running a small functions where blocking is acceptable.
+Potential downside of using synchronous version is that they block the eventloop, no other request can be processed during that
